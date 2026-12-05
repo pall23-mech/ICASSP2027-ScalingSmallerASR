@@ -1,0 +1,11 @@
+torch==2.8.0
+transformers==5.16.1
+datasets==3.6.0
+evaluate==0.4.6
+jiwer==4.0.0
+accelerate==1.14.0
+huggingface_hub==1.29.0
+numpy==2.5.2
+soundfile==0.14.0
+librosa==1.0.0
+# Omni CTC-300M scripts: install omnilingual-asr (https://github.com/facebookresearch/omnilingual-asr) in a separate environment
