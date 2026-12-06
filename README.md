@@ -14,7 +14,7 @@ Models and evaluation data:
 ## Layout
 
 ```
-train/   fine-tuning scripts (+ SLURM launchers)
+train/   fine-tuning scripts
 eval/    benchmark scripts (+ SLURM launchers)
 data/    construction of the vocabulary-controlled 21.05 subset
 ```
@@ -27,18 +27,14 @@ results JSON (WER/CER with bootstrap std) to the home directory.
 
 | Script | Model | Training data | Hours |
 |---|---|---|---|
-| `train/wav2vec2_scaling_500h.py` | wav2vec2-base | `palli23/samromur-500h` (Samrómur Milljón, ~495 h pool, 4h test, 1h dev) | 5, 10, 20, 50, 100, 300 (+ full pool) |
-| `train/wav2vec2_scaling.py` | wav2vec2-base | `palli23/samromur-21.05` | 5, 10, 20, 50, 100 |
-| `train/whisper_tiny_scaling.py` | Whisper-Tiny | `palli23/samromur-21.05` | 5, 10, 20, 50, 100 |
+| `train/wav2vec2_scaling.py` | wav2vec2-base | `palli23/samromur-21.05` or `palli23/samromur-500h` (Samrómur Milljón) | 21.05: 5, 10, 20, 50, 100; Milljón: 5, 10, 20, 50, 100, 300, 500 |
+| `train/whisper_tiny_scaling.py` | Whisper-Tiny | `palli23/samromur-21.05` or `palli23/samromur-500h` (Samrómur Milljón) | 21.05: 5, 10, 20, 50, 100; Milljón: 5, 10, 20, 50, 100, 300, 500 |
 
-Subsets are nested (seed 42): each smaller subset is a strict subset of the larger ones.
-A 20-minute development set is held out from the end of each training pool for checkpoint
-selection. `whisper_tiny_scaling.py` is the 21.05 adaptation of the original
-`samromur-500h` Whisper-Tiny script (see its header); the Milljón Whisper-Tiny runs
-(5–500 h) used the same pipeline on `palli23/samromur-500h`. The Milljón wav2vec2-base
-runs were trained in Google Colab; the training code is `train/colab_wav2vec2_milljon.py`
-(lr 5e-5, 8 epochs, effective batch 32). The matching benchmarks (Tables 1 and 2) as `eval/colab_benchmark_wav2vec2_milljon_test.py`
-and `eval/colab_benchmark_wav2vec2_2105clean_test.py`.
+Each script covers both datasets: set `DATASET_ID` and `SUBSET_HOURS` at the top (see the
+comments there). Subsets are nested (seed 42): each smaller subset is a strict subset of the
+larger ones. A 20-minute development set is held out from the end of each training pool for
+checkpoint selection. The matching benchmarks (Tables 1 and 2) are
+`eval/colab_benchmark_wav2vec2_milljon_test.py` and `eval/colab_benchmark_wav2vec2_2105clean_test.py`.
 
 ### Hyperparameters actually used
 
