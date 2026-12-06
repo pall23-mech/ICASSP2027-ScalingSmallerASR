@@ -41,11 +41,11 @@ import evaluate
 # ---------------------------------------------------------------
 # CONFIG
 # ---------------------------------------------------------------
-DATASET_ID       = "palli23/samromur-21.05"
+DATASET_ID       = "palli23/samromur-21.05"  ##or change for "palli23/samromur-500h" for the milljón training
 BASE_MODEL_ID    = "openai/whisper-tiny"
 SEED             = 42
 
-SUBSET_HOURS     = [5, 10, 20, 50, 100]   # training sizes to run
+SUBSET_HOURS     = [5, 10, 20, 50, 100]   # training sizes to run, [5, 10, 20, 50, 100, 300, 500] for the milljón training
 TARGET_SR        = 16_000
 BUFFER_SAMPLES   = int(0.3 * TARGET_SR)              # 0.3s silence between utterances
 MAX_PACK_SAMPLES = 30 * TARGET_SR                    # 30s hard cap
