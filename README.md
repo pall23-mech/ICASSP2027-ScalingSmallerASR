@@ -37,9 +37,7 @@ selection. `whisper_tiny_scaling.py` is the 21.05 adaptation of the original
 `samromur-500h` Whisper-Tiny script (see its header); the Milljón Whisper-Tiny runs
 (5–500 h) used the same pipeline on `palli23/samromur-500h`. The Milljón wav2vec2-base
 runs were trained in Google Colab; the training code is `train/colab_wav2vec2_milljon.py`
-(lr 5e-5, 8 epochs, effective batch 32, as in the paper). Of the released Milljón
-checkpoints, only the ~496 h one was trained with exactly these settings; the others used
-the settings in the table below and will be retrained with this script. The matching benchmarks (Tables 1 and 2) as `eval/colab_benchmark_wav2vec2_milljon_test.py`
+(lr 5e-5, 8 epochs, effective batch 32). The matching benchmarks (Tables 1 and 2) as `eval/colab_benchmark_wav2vec2_milljon_test.py`
 and `eval/colab_benchmark_wav2vec2_2105clean_test.py`.
 
 ### Hyperparameters actually used
