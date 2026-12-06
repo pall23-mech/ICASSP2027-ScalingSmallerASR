@@ -50,9 +50,11 @@ AdamW, fp16 and seed 42.
 
 
 Whisper-Tiny and the 21.05 wav2vec2-base set use one fixed configuration across all data
-budgets. The Milljón wav2vec2-base set does not: learning rate, batch size and warmup vary
+budgets. The Milljón wav2vec2-base set does not:  warmup varied
 between budgets. The full-pool checkpoint, which scores worse than the 300 h one (paper
-§5.1), was trained with a 4× lower learning rate and half the batch size of the 300 h run.
+§5.1), was trained in a separate run (because of compute constraints)
+with a 4× lower learning rate and half the batch
+size of the 300 h run, explaining the inconsistency with the other models.
 
 wav2vec2-base adds a CTC head with an Icelandic character vocabulary and freezes the
 feature encoder for the first epoch. Whisper-Tiny training uses segment packing:
