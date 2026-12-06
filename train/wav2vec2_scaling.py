@@ -33,11 +33,11 @@ import evaluate
 # ---------------------------------------------------------------
 # CONFIG
 # ---------------------------------------------------------------
-DATASET_ID      = "palli23/samromur-21.05"
+DATASET_ID      = "palli23/samromur-21.05" #or change for "palli23/samromur-500h" for the milljón experiment
 BASE_MODEL_ID   = "facebook/wav2vec2-base"
 SEED            = 42
 
-SUBSET_HOURS    = [5, 10, 20, 50, 100]
+SUBSET_HOURS    = [5, 10, 20, 50, 100]  #[5, 10, 20, 50, 100, 300, 500] for milljón variant
 TARGET_SR       = 16_000
 
 LEARNING_RATE   = 5e-5
