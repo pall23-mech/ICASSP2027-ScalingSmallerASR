@@ -19,7 +19,7 @@ eval/    benchmark scripts (+ SLURM launchers)
 data/    construction of the vocabulary-controlled 21.05 subset
 ```
 
-All jobs ran on the Elja HPC cluster (University of Iceland) on 2x A100 nodes. Scripts
+All jobs ran on the Elja HPC cluster (University of Iceland) on 1x A100 nodes. Scripts
 read a Hugging Face token from the `HF_TOKEN` environment variable and write a
 results JSON (WER/CER with bootstrap std) to the home directory.
 
@@ -27,7 +27,7 @@ results JSON (WER/CER with bootstrap std) to the home directory.
 
 | Script | Model | Training data | Hours |
 |---|---|---|---|
-| `train/wav2vec2_scaling_500h.py` | wav2vec2-base | `palli23/samromur-500h` (Samrómur Milljón, ~496 h pool) | 5, 10, 20, 50, 100, 300 (+ full pool) |
+| `train/wav2vec2_scaling_500h.py` | wav2vec2-base | `palli23/samromur-500h` (Samrómur Milljón, ~495 h pool, 4h test, 1h dev) | 5, 10, 20, 50, 100, 300 (+ full pool) |
 | `train/wav2vec2_scaling.py` | wav2vec2-base | `palli23/samromur-21.05` | 5, 10, 20, 50, 100 |
 | `train/whisper_tiny_scaling.py` | Whisper-Tiny | `palli23/samromur-21.05` | 5, 10, 20, 50, 100 |
 
@@ -45,15 +45,13 @@ and `eval/colab_benchmark_wav2vec2_2105clean_test.py`.
 Read from the `training_args.bin` stored with each released checkpoint. All runs use
 AdamW, fp16 and seed 42.
 
-| Scaling set | Hours | Learning rate | Epochs | Effective batch | Warmup steps |
+| Scaling set | Hours | Learning rate | Epochs | Effective batch | Warmup steps 
 |---|---|---|---|---|---|
-| Whisper-Tiny, Milljón | 5–500 | 3e-4 | 5 | 256 | 200 |
-| Whisper-Tiny, 21.05 | 5–100 | 3e-4 | 5 | 256 | 200 |
-| wav2vec2-base, 21.05 | 5–100 | 5e-5 | 8 | 32 (16 × 2 accumulation) | 200 |
-| wav2vec2-base, Milljón | 5, 10, 100 | 1e-4 | 8 | 32 | 500 |
-| wav2vec2-base, Milljón | 50 | 1e-4 | 8 | 32 | 200 |
-| wav2vec2-base, Milljón | 20, 300 | 2e-4 | 8 | 64 | 200 |
-| wav2vec2-base, Milljón | ~496 (full pool) | 5e-5 | 8 | 32 (16 × 2 accumulation) | 200 |
+| Whisper-Tiny, Milljón | 5–500 | 3e-4 | 5 | 32 | 200 |
+| Whisper-Tiny, 21.05 | 5–100 | 3e-4 | 5 | 32 | 200 |
+| wav2vec2-base, 21.05 | 5–100 | 5e-5 | 8 | 32 | 200 |
+| wav2vec2-base, Milljón | 5, 10, 50, 100 300 | 5e-5 | 8 | 32 | 500 |
+
 
 Whisper-Tiny and the 21.05 wav2vec2-base set use one fixed configuration across all data
 budgets. The Milljón wav2vec2-base set does not: learning rate, batch size and warmup vary
