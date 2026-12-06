@@ -15,7 +15,7 @@ Models and evaluation data:
 
 ```
 train/   fine-tuning scripts
-eval/    benchmark scripts (+ SLURM launchers)
+eval/    benchmark scripts
 data/    construction of the vocabulary-controlled 21.05 subset
 ```
 
@@ -71,7 +71,6 @@ consecutive utterances are concatenated with 0.3 s of silence, up to 30 s per se
 | `eval/benchmark_whisper_large_invocab.py` | Whisper-Large-v3, zero-shot | 21.05 vocab-ctrl. | Table 5 |
 | `eval/benchmark_omniasr_invocab.py` | Omni CTC-300M, zero-shot | 21.05 vocab-ctrl. | Table 5 |
 | `eval/benchmark_whisper_large_milljon_raw.py` | Whisper-Large-v3, zero-shot | `samromur-milljon-splits` test (5,017 utt.) | Table 5 |
-| `eval/benchmark_wav2vec2_500h_final.py` | wav2vec2-base, full ~496 h pool | `test_4h`, `test_memctrl` | §5.1 (Limitations) |
 
 "First 4 h" means the first utterances of the test split, in dataset order, up to 4 h of
 audio. Bootstrap standard deviations use 1,000 resamples (seed 42).
