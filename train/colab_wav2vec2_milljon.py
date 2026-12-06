@@ -1,4 +1,5 @@
-# Exported unchanged from the Google Colab notebook used for the wav2vec2-base runs (cell 0).
+# Exported from the Google Colab notebook used for the wav2vec2-base runs (cell 0);
+# only SUBSET_HOURS was changed, from [50, 100, 300, 500].
 
 """
 wav2vec2-Base Data Scaling Experiment
@@ -41,7 +42,7 @@ DATASET_ID      = "palli23/samromur-500h"
 BASE_MODEL_ID   = "facebook/wav2vec2-base"
 SEED            = 42
 
-SUBSET_HOURS    = [50, 100, 300, 500]
+SUBSET_HOURS    = [5, 10, 100, 300, 500]
 TARGET_SR       = 16_000
 
 LEARNING_RATE   = 5e-5
