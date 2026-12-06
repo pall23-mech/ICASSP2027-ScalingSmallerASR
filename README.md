@@ -36,7 +36,10 @@ A 20-minute development set is held out from the end of each training pool for c
 selection. `whisper_tiny_scaling.py` is the 21.05 adaptation of the original
 `samromur-500h` Whisper-Tiny script (see its header); the Milljón Whisper-Tiny runs
 (5–500 h) used the same pipeline on `palli23/samromur-500h`. The Milljón wav2vec2-base
-runs below 500 h were trained with an earlier version of `wav2vec2_scaling_500h.py`.
+runs were trained in Google Colab; the cells used are exported unchanged as
+`train/colab_wav2vec2_milljon_5h_10h.py` and `train/colab_wav2vec2_milljon_50h_to_500h.py`,
+and the matching benchmarks (Tables 1 and 2) as `eval/colab_benchmark_wav2vec2_milljon_test.py`
+and `eval/colab_benchmark_wav2vec2_2105clean_test.py`.
 
 ### Hyperparameters actually used
 
